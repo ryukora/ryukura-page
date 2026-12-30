@@ -74,15 +74,9 @@
     setInterval(update, 15000);
   }
 
-  function initAge() {
-    const el = $('#birthday');
-    const [y, m, d] = (el && el.dataset.date || '2000-01-01').split('-').map(Number);
-    const now = new Date();
-    let age = now.getFullYear() - y;
-    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
-    $$('#age, #ageStat').forEach((n) => { n.textContent = age; });
+  function initYear() {
     const year = $('#year');
-    if (year) year.textContent = now.getFullYear();
+    if (year) year.textContent = new Date().getFullYear();
   }
 
   /* ------------------------------------------------------------------ *
@@ -555,7 +549,7 @@
   /* ------------------------------------------------------------------ *
    * Boot
    * ------------------------------------------------------------------ */
-  initAge();
+  initYear();
   initClock();
   const navScrolled = initNav();
   initReveal();

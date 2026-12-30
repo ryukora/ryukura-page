@@ -1,11 +1,27 @@
-# about.ryukura.biz.id — Apache
+# ryukura.biz.id — Apache
 
-# Block hidden files and folders (.claude, .git, .gitignore, .env, .htaccess …).
-# Answers with a plain 404 so it doesn't reveal whether they exist.
-# /.well-known/ stays reachable for SSL certificates (ACME) and security.txt.
+# Don't list folder contents, and leave the Apache version off error pages.
+Options -Indexes
+ServerSignature Off
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # One address: www → ryukura.biz.id. /.well-known/ is left alone so SSL
+  # certificates for www can still renew.
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule "^(?!\.well-known/)(.*)$" https://ryukura.biz.id/$1 [R=301,L]
+
+  # Block hidden files and folders (.claude, .git, .gitignore, .env …).
+  # Answers with a plain 404 so it doesn't reveal whether they exist.
+  # /.well-known/ stays reachable for SSL certificates (ACME) and security.txt.
   RewriteRule "(^|/)\.(?!well-known(/|$))" - [R=404,L]
+
+  # Folders such as /assets/img/ have no page of their own: 404 as well.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule "^.+/$" - [R=404,L]
 </IfModule>
 
 # Fallback for servers without mod_rewrite.
@@ -15,7 +31,23 @@
   </IfModule>
 </IfModule>
 
-# Optional: stop Apache listing folder contents (e.g. /assets/img/).
-# Uncomment if the host allows "Options" in .htaccess; if it doesn't,
-# this line causes a 500 error, so test after enabling.
-# Options -Indexes
+<IfModule mod_headers.c>
+  # Basic security headers. Only this domain and its subdomains may frame the site.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self' https://*.ryukura.biz.id"
+
+  # Compressed files get "-gzip" added to their ETag; accept it back, so an
+  # unchanged file is answered with a short 304 instead of being sent again.
+  RequestHeader edit "If-None-Match" "-gzip\"" "\""
+
+  # Pages, styles and scripts: always check for a newer version, so edits show at once.
+  <FilesMatch "\.(html|css|js|xml|txt|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Images: keep for a week. Give a replaced image a new filename.
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

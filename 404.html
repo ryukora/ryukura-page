@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Off the trail · Ryukura</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ff9a3d">
+  <meta name="color-scheme" content="dark">
+  <!-- Absolute paths: this page is shown at whatever address was not found. -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .lost { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+    .lost-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+    .lost::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(5, 8, 26, .94) 12%, rgba(5, 8, 26, .72) 34%, rgba(5, 8, 26, 0) 58%), linear-gradient(to top, rgba(5, 8, 26, .7), rgba(5, 8, 26, 0) 45%); }
+    .lost-body { padding-block: 40px clamp(40px, 9vh, 96px); }
+    .lost h1 { margin: 14px 0 0; font-weight: 800; font-size: clamp(2.5rem, 8vw, 5.2rem); line-height: 1; letter-spacing: -.02em; }
+    .lost p.lost-text { max-width: 46ch; margin: 18px 0 0; color: var(--ink-2); font-size: 1.1rem; line-height: 1.6; }
+    .lost .hero-cta { margin-top: 28px; }
+    @media (max-width: 760px) {
+      .lost-art { height: 62%; object-position: 50% 50%; }
+      .lost::before { background: linear-gradient(to top, var(--night-0) 38%, rgba(5, 8, 26, 0) 66%); }
+    }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <img class="lost-art" src="/assets/img/pixel-snow.webp" width="480" height="270" alt="Pixel art of Rin reading by a snowy lakeside with her tent and a fishing rod">
+    <div class="wrap lost-body">
+      <p class="chip mono">404 · page not found</p>
+      <h1>Off the <span class="grad">trail.</span></h1>
+      <p class="lost-text">There's no campsite at this address. Rin checked the map twice, then sat down with a book.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ember" href="/">Back to camp</a>
+        <a class="btn btn-ghost" href="/#trail">See my projects</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
