@@ -98,7 +98,7 @@ Already in place:
 
 ### When content changes
 
-- Update `dateModified` in the JSON-LD and `<lastmod>` in `sitemap.xml`, then ping IndexNow.
+- Update `dateModified` in the JSON-LD and `<lastmod>` in `sitemap.xml`, then ping IndexNow. `dateModified` needs a time and timezone too (e.g. `2026-12-30T07:00:00+07:00`), or Search Console reports it as invalid.
 - Social sites cache preview images for days. If you replace the card, give it a new filename (e.g. `og-card-3.jpg`) and update the `og:image` / `twitter:image` tags.
 
 ## Credits
